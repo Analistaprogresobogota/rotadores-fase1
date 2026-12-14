@@ -25,7 +25,3 @@ backup_migracion_913/
 # Python
 __pycache__/
 *.pyc
-
-# Excel de la planta (plantilla del botón «Descargar Excel de la planta»): trae datos reales,
-# se entrega a Tecnología por un canal privado y se pone en rotadores-fase1/public/
-rotadores-fase1/public/plantilla-planta.xlsm

@@ -14,14 +14,13 @@ Solo cambia la **app** (`rotadores-fase1`). **La API y la base de datos no cambi
 - **«+ Añadir módulo» y «Eliminar»** al abrir una posición (Rotador y Admin): se guardan en la tabla `conteos` que ya existe, como un registro más de esa posición (igual que un producto de un módulo mixto). No hay tablas ni columnas nuevas.
 - **«Actualizar Conteos desde Excel»** (Admin): reparte en orden los módulos con nombre repetido y una fila vacía deja la posición pendiente.
 
-**Plantilla del Excel (archivo aparte, no está en GitHub):** `plantilla-planta.xlsm` trae datos reales de la planta, por eso se les entrega por un canal privado. Antes de compilar, ponerla en `rotadores-fase1/public/plantilla-planta.xlsm` (o, si ya compilaron, junto al `index.html` publicado). Sin ella, el botón muestra «No se encontró la plantilla del Excel de la planta».
+**Plantilla del Excel:** `rotadores-fase1/public/plantilla-planta.xlsm` (viene en el repositorio). Al compilar queda junto al `index.html` publicado; el botón la usa como molde. Si el servidor web no sirve archivos `.xlsm`, permitir ese tipo (`application/vnd.ms-excel.sheet.macroEnabled.12`). Sin ella, el botón muestra «No se encontró la plantilla del Excel de la planta».
 
 **Pasos:**
 1. Copia de respaldo de la app publicada, como en el paso 0. Recomendado también un respaldo de la tabla: `pg_dump -t progreso.conteos` (o `create table ... as select`, si lo prefieren, y borrarla después).
 2. Traer el código: en su fork, «Sync fork» en GitHub o `git pull upstream main`; en un clon directo, `git pull`.
-3. Copiar `plantilla-planta.xlsm` a `rotadores-fase1/public/`.
-4. App: compilar y publicar igual que siempre (sección 3). La API no se reinicia ni se toca.
-5. **Avisar a Samuel apenas esté publicada.** Los conteos guardados hoy en la base están amarrados a la lista vieja de posiciones; Samuel entra como Admin y en **Usuarios → «Actualizar Conteos desde Excel»** sube el archivo con los conteos del Excel de la planta (969 filas). Eso reemplaza los conteos de cada posición (tarda unos minutos). Hasta ese momento algunos productos se verán en posiciones que no son, por eso conviene publicar fuera de turno.
+3. App: compilar y publicar igual que siempre (sección 3). La API no se reinicia ni se toca.
+4. **Avisar a Samuel apenas esté publicada.** Los conteos guardados hoy en la base están amarrados a la lista vieja de posiciones; Samuel entra como Admin y en **Usuarios → «Actualizar Conteos desde Excel»** sube el archivo con los conteos del Excel de la planta (969 filas). Eso reemplaza los conteos de cada posición (tarda unos minutos). Hasta ese momento algunos productos se verán en posiciones que no son, por eso conviene publicar fuera de turno.
 
 **Verificar:**
 
