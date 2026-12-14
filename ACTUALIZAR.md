@@ -4,6 +4,38 @@ Guía para Tecnología: actualizar la API (`api-rotadores`) y la app (`rotadores
 
 **Importante:** API y app se actualizan **juntas**. La API nueva exige un pase de sesión que las apps viejas no envían. Una app sin actualizar dejará de cargar datos apenas se actualice la API.
 
+## Actualización del 13 de diciembre de 2026: Excel de la planta y posiciones nuevas
+
+Solo cambia la **app** (`rotadores-fase1`). **La API y la base de datos no cambian**: mismas tablas y columnas, sin migraciones. Tiempo: unos 10 minutos más la compilación.
+
+**Qué cambia:**
+- **Botón «⬇ Descargar Excel de la planta (con macro)»** en Conteos (Admin y Programador): descarga el mismo Excel que usa la planta (Seg Rotacion, con macro, fórmulas y dinámicas) con los conteos de la app escritos en la hoja **Conteos**. Las demás hojas y la macro no se tocan.
+- **Lista de posiciones nueva:** 969 posiciones, una por cada fila de la hoja Conteos del Excel de la planta (antes 841). Los nombres repetidos (por ejemplo 45 filas «M_KPASILLO__») son posiciones distintas, como en el Excel. También se actualizó el maestro de códigos (9 códigos nuevos).
+- **«+ Añadir módulo» y «Eliminar»** al abrir una posición (Rotador y Admin): se guardan en la tabla `conteos` que ya existe, como un registro más de esa posición (igual que un producto de un módulo mixto). No hay tablas ni columnas nuevas.
+- **«Actualizar Conteos desde Excel»** (Admin): reparte en orden los módulos con nombre repetido y una fila vacía deja la posición pendiente.
+
+**Plantilla del Excel (archivo aparte, no está en GitHub):** `plantilla-planta.xlsm` trae datos reales de la planta, por eso se les entrega por un canal privado. Antes de compilar, ponerla en `rotadores-fase1/public/plantilla-planta.xlsm` (o, si ya compilaron, junto al `index.html` publicado). Sin ella, el botón muestra «No se encontró la plantilla del Excel de la planta».
+
+**Pasos:**
+1. Copia de respaldo de la app publicada, como en el paso 0. Recomendado también un respaldo de la tabla: `pg_dump -t progreso.conteos` (o `create table ... as select`, si lo prefieren, y borrarla después).
+2. Traer el código: en su fork, «Sync fork» en GitHub o `git pull upstream main`; en un clon directo, `git pull`.
+3. Copiar `plantilla-planta.xlsm` a `rotadores-fase1/public/`.
+4. App: compilar y publicar igual que siempre (sección 3). La API no se reinicia ni se toca.
+5. **Avisar a Samuel apenas esté publicada.** Los conteos guardados hoy en la base están amarrados a la lista vieja de posiciones; Samuel entra como Admin y en **Usuarios → «Actualizar Conteos desde Excel»** sube el archivo con los conteos del Excel de la planta (969 filas). Eso reemplaza los conteos de cada posición (tarda unos minutos). Hasta ese momento algunos productos se verán en posiciones que no son, por eso conviene publicar fuera de turno.
+
+**Verificar:**
+
+| Prueba | Resultado esperado |
+|---|---|
+| Rotador → Buscar posición | Dice «de 969 posiciones»; al buscar «KPASILLO» salen 45 filas |
+| Admin → Conteos → «Descargar Excel de la planta» | Baja `Seg Rotacion DD-MM-AAAA.xlsm`; abre en Excel con macros y la hoja Conteos trae los datos |
+| Después de la carga de Samuel: `select count(*) from progreso.conteos` | 826 |
+| Abrir una posición → «+ Añadir módulo» → Añadir | Aparece una fila «sin producto» en esa posición; con «Eliminar» se quita |
+
+**Volver atrás:** poner en servicio la copia del paso 1 y, si ya se hizo la carga, restaurar la tabla `progreso.conteos` del respaldo.
+
+---
+
 ## Actualización del 19 de noviembre de 2026: control de accesos (igual que Trazza)
 
 Si ya tienen la versión de noviembre instalada, esta es una actualización corta (unos 10 minutos más la compilación de la app).

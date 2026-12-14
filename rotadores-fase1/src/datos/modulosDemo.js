@@ -1,5906 +1,6790 @@
-// Posiciones fisicas de bodega (Orden/Modulo/Bodega/Fase), embebidas porque
-// son datos maestros que casi no cambian. Regenerado desde la hoja "Conteos"
-// del Excel real (no existe una hoja "Modulos" aparte: el orden de fila de
-// "Conteos" ES el "Orden" de cada posicion) via scripts/actualizar-desde-excel.mjs.
-// Ultima actualizacion: 2026-08-18. Corregido 2026-09-22: se consolidaron 41
-// modulos que estaban fragmentados en mas de un Orden (mismo modulo fisico
-// repetido) — ahora cada posicion fisica tiene un solo Orden; los productos
-// adicionales de una posicion mixta viven como varios registros de "conteos"
-// bajo ese mismo Orden, no como posiciones separadas.
+// Posiciones fisicas de bodega, una por CADA fila de la hoja "Conteos" del
+// Excel de la planta (Seg Rotacion OK.xlsm), en el mismo orden (Orden = fila).
+// Un nombre repetido (ej. M_KPASILLO__) son posiciones distintas, como en el
+// Excel. Nombres exactos, con sus espacios. Regenerado 2026-12-09 con
+// scripts/regenerar-desde-excel-planta.mjs — no editar a mano.
 export const MODULOS_DEMO = [
   {
     "Modulo": "M_A1_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 1,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A1_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 2,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A2_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 3,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A2_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 4,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A3_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 5,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A3_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 6,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A4_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 7,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A4_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 8,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_A5_DER_",
+    "Modulo": "M_A5_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 9,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A5_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 10,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A6_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 11,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A6_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 12,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A7_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 13,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_A7_IZQ_",
+    "Modulo": "M_A7_IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 14,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A8_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 15,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A8_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 16,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A9_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 17,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A9_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 18,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A10_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 19,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A10_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 20,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A11_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 21,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A11_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 22,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A12_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 23,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A12_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 24,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A13_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 25,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A13_IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 26,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A14_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 27,
     "Activo": "Si"
   },
   {
     "Modulo": "M_A14_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 28,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "PASILLO A",
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 29,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 1_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 29,
+    "Fase": "",
+    "Orden": 30,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 2_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 30,
+    "Fase": "",
+    "Orden": 31,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 2_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 31,
+    "Fase": "",
+    "Orden": 32,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 3_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 32,
+    "Fase": "",
+    "Orden": 33,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 3_IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 33,
+    "Fase": "",
+    "Orden": 34,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 4 DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 34,
+    "Fase": "",
+    "Orden": 35,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 4 IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 35,
+    "Fase": "",
+    "Orden": 36,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 5_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 36,
+    "Fase": "",
+    "Orden": 37,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 5 IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 37,
+    "Fase": "",
+    "Orden": 38,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B1_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 38,
+    "Fase": "",
+    "Orden": 39,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B1_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 39,
+    "Fase": "",
+    "Orden": 40,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B2 IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 40,
+    "Fase": "",
+    "Orden": 41,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B2_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 41,
+    "Fase": "",
+    "Orden": 42,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B3_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 42,
+    "Fase": "",
+    "Orden": 43,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B3_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 43,
+    "Fase": "",
+    "Orden": 44,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B4_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 44,
+    "Fase": "",
+    "Orden": 45,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B4_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 45,
+    "Fase": "",
+    "Orden": 46,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B5_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 46,
+    "Fase": "",
+    "Orden": 47,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B5_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 47,
+    "Fase": "",
+    "Orden": 48,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B6_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 48,
+    "Fase": "",
+    "Orden": 49,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B6_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 49,
+    "Fase": "",
+    "Orden": 50,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B7_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 50,
+    "Fase": "",
+    "Orden": 51,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B7_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 51,
+    "Fase": "",
+    "Orden": 52,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B8_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 52,
+    "Fase": "",
+    "Orden": 53,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B8_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 53,
+    "Fase": "",
+    "Orden": 54,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B9_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 54,
+    "Fase": "",
+    "Orden": 55,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B9_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 55,
+    "Fase": "",
+    "Orden": 56,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B10_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 56,
+    "Fase": "",
+    "Orden": 57,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B10_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 57,
+    "Fase": "",
+    "Orden": 58,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B11_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 58,
+    "Fase": "",
+    "Orden": 59,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B11_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 59,
+    "Fase": "",
+    "Orden": 60,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B12_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 60,
+    "Fase": "",
+    "Orden": 61,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B12_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 61,
+    "Fase": "",
+    "Orden": 62,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B13_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 62,
+    "Fase": "",
+    "Orden": 63,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B13_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 63,
+    "Fase": "",
+    "Orden": 64,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B14_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 64,
+    "Fase": "",
+    "Orden": 65,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B14_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 65,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_COLUMNA B",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 66,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B15_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 67,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B15_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 68,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B16_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 69,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B16_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 70,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B17_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 71,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B17_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 72,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B18_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 73,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B18_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 74,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B19_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 75,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B19_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 76,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B20_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 77,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B20_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 78,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B21_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 79,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B21_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 80,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B22_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 81,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B22_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 82,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B23_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 83,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B23_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 84,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B24_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 85,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B24_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 86,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B25_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 87,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B25_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 88,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B26_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 89,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B26_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 90,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B27_IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 91,
     "Activo": "Si"
   },
   {
     "Modulo": "M_B27_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 92,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 6_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 93,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 6_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 94,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 7_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 95,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 7_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 96,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 8_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 97,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 8_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 98,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 9_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 100,
+    "Fase": "",
+    "Orden": 99,
     "Activo": "Si"
   },
   {
-    "Modulo": "BH_BAHIA 9 IZQ",
+    "Modulo": "BH_BAHIA 9 IZQ ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 101,
+    "Fase": "",
+    "Orden": 100,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 10_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 102,
+    "Fase": "",
+    "Orden": 101,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 10_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 103,
+    "Fase": "",
+    "Orden": 102,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C1_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 104,
+    "Fase": "",
+    "Orden": 103,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C1_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 105,
+    "Fase": "",
+    "Orden": 104,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C2_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 106,
+    "Fase": "",
+    "Orden": 105,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C2_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 107,
+    "Fase": "",
+    "Orden": 106,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C3 _IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
+    "Orden": 107,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_C3_DER_",
+    "Bodega": "Ret Pack",
+    "Fase": "",
     "Orden": 108,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_C3 _DER",
+    "Modulo": "M_C4_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 109,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_C4 _IZQ",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 110,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C4_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 111,
+    "Fase": "",
+    "Orden": 110,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C5_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 112,
+    "Fase": "",
+    "Orden": 111,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C5_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 113,
+    "Fase": "",
+    "Orden": 112,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C6_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 114,
+    "Fase": "",
+    "Orden": 113,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C6_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 115,
+    "Fase": "",
+    "Orden": 114,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C7_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 116,
+    "Fase": "",
+    "Orden": 115,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C7_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 117,
+    "Fase": "",
+    "Orden": 116,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C8_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
+    "Orden": 117,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_C8_DER_",
+    "Bodega": "Ret Pack",
+    "Fase": "",
     "Orden": 118,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C8_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 119,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C9_IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 120,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C9_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 121,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C10_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 122,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C10_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 123,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C11_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 124,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C11_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 125,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C12_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 126,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C12_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 127,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C13_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 128,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C13_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 129,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_C14_IZQ_",
+    "Modulo": "M_C14 _IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 130,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_C14_DER_",
+    "Modulo": "M_C14 _DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
+    "Fase": "",
     "Orden": 131,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_COLUMNA C_2",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 132,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C15_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 134,
+    "Fase": "",
+    "Orden": 132,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C15_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 135,
+    "Fase": "",
+    "Orden": 133,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C16_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 136,
+    "Fase": "",
+    "Orden": 134,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C16_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 137,
+    "Fase": "",
+    "Orden": 135,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C17_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 138,
+    "Fase": "",
+    "Orden": 136,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C17_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 139,
+    "Fase": "",
+    "Orden": 137,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C18_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 140,
+    "Fase": "",
+    "Orden": 138,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C18_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 141,
+    "Fase": "",
+    "Orden": 139,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C19_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 142,
+    "Fase": "",
+    "Orden": 140,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C19_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "B",
-    "Orden": 143,
+    "Fase": "",
+    "Orden": 141,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C20_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "B",
-    "Orden": 144,
+    "Fase": "",
+    "Orden": 142,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C20_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 145,
+    "Fase": "",
+    "Orden": 143,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C21_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 146,
+    "Fase": "",
+    "Orden": 144,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C21_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 147,
+    "Fase": "",
+    "Orden": 145,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C22_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 148,
+    "Fase": "",
+    "Orden": 146,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C22_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 149,
+    "Fase": "",
+    "Orden": 147,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C23_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 150,
+    "Fase": "",
+    "Orden": 148,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C23_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 151,
+    "Fase": "",
+    "Orden": 149,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C24_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 152,
+    "Fase": "",
+    "Orden": 150,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C24_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 153,
+    "Fase": "",
+    "Orden": 151,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C25_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 154,
+    "Fase": "",
+    "Orden": 152,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C25_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 155,
+    "Fase": "",
+    "Orden": 153,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C26_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 156,
+    "Fase": "",
+    "Orden": 154,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C26_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 157,
+    "Fase": "",
+    "Orden": 155,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C27_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 158,
+    "Fase": "",
+    "Orden": 156,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C27_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 159,
+    "Fase": "",
+    "Orden": 157,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C28_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 160,
+    "Fase": "",
+    "Orden": 158,
     "Activo": "Si"
   },
   {
     "Modulo": "M_C28_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 161,
+    "Fase": "",
+    "Orden": 159,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 11_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 162,
+    "Fase": "",
+    "Orden": 160,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 12_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 163,
+    "Fase": "",
+    "Orden": 161,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 12_IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 164,
+    "Fase": "",
+    "Orden": 162,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 13_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 165,
+    "Fase": "",
+    "Orden": 163,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 13_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 166,
+    "Fase": "",
+    "Orden": 164,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 14_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 167,
+    "Fase": "",
+    "Orden": 165,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 14_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 168,
+    "Fase": "",
+    "Orden": 166,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 15_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 169,
+    "Fase": "",
+    "Orden": 167,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 15_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 170,
+    "Fase": "",
+    "Orden": 168,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 16_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 171,
+    "Fase": "",
+    "Orden": 169,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 16_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 172,
+    "Fase": "",
+    "Orden": 170,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D1_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 173,
+    "Fase": "",
+    "Orden": 171,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_D1_IZQ",
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 172,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D2_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 175,
+    "Fase": "",
+    "Orden": 173,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D2_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 176,
+    "Fase": "",
+    "Orden": 174,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D3_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 177,
+    "Fase": "",
+    "Orden": 175,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_D3_DER",
+    "Modulo": "M_D3_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 178,
+    "Fase": "",
+    "Orden": 176,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D4_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 179,
+    "Fase": "",
+    "Orden": 177,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D4_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 180,
+    "Fase": "",
+    "Orden": 178,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D5_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 181,
+    "Fase": "",
+    "Orden": 179,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D5_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 182,
+    "Fase": "",
+    "Orden": 180,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D6_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 183,
+    "Fase": "",
+    "Orden": 181,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D6_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 184,
+    "Fase": "",
+    "Orden": 182,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D7_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 185,
+    "Fase": "",
+    "Orden": 183,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D7_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 186,
+    "Fase": "",
+    "Orden": 184,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D8_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 187,
+    "Fase": "",
+    "Orden": 185,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D8_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 188,
+    "Fase": "",
+    "Orden": 186,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D9_IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 189,
+    "Fase": "",
+    "Orden": 187,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D9_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 190,
+    "Fase": "",
+    "Orden": 188,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D10_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 191,
+    "Fase": "",
+    "Orden": 189,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D10_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 192,
+    "Fase": "",
+    "Orden": 190,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D11_IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 193,
+    "Fase": "",
+    "Orden": 191,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D11_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 194,
+    "Fase": "",
+    "Orden": 192,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D12_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 195,
+    "Fase": "",
+    "Orden": 193,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D12_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 196,
+    "Fase": "",
+    "Orden": 194,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D13_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 197,
+    "Fase": "",
+    "Orden": 195,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D13_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 198,
+    "Fase": "",
+    "Orden": 196,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D14_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 199,
+    "Fase": "",
+    "Orden": 197,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D14_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 200,
+    "Fase": "",
+    "Orden": 198,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_COLUMNA_D",
+    "Modulo": "M_COLUMNA D_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 201,
+    "Fase": "",
+    "Orden": 199,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D15_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 202,
+    "Fase": "",
+    "Orden": 200,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D15_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 203,
+    "Fase": "",
+    "Orden": 201,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D16_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 204,
+    "Fase": "",
+    "Orden": 202,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D16_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 205,
+    "Fase": "",
+    "Orden": 203,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D17_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 206,
+    "Fase": "",
+    "Orden": 204,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D17_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 207,
+    "Fase": "",
+    "Orden": 205,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D18_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 208,
+    "Fase": "",
+    "Orden": 206,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D18_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 209,
+    "Fase": "",
+    "Orden": 207,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D19_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 210,
+    "Fase": "",
+    "Orden": 208,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D19_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 211,
+    "Fase": "",
+    "Orden": 209,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D20_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 212,
+    "Fase": "",
+    "Orden": 210,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D20_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 213,
+    "Fase": "",
+    "Orden": 211,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D21_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 214,
+    "Fase": "",
+    "Orden": 212,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D21_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 215,
+    "Fase": "",
+    "Orden": 213,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D22_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 216,
+    "Fase": "",
+    "Orden": 214,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D22_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 217,
+    "Fase": "",
+    "Orden": 215,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D23_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 218,
+    "Fase": "",
+    "Orden": 216,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D23_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 219,
+    "Fase": "",
+    "Orden": 217,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D24_IZQ_",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 220,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 218,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D24_DER_",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 221,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 219,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D25_IZQ_",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 222,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 220,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D25_DER_",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 223,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 221,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D26_IZQ",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 224,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 222,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D26_DER",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 225,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 223,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D27_IZQ_",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 226,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 224,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D27_DER_",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 227,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_D28_IZQ_",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 228,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 225,
     "Activo": "Si"
   },
   {
     "Modulo": "M_D28_DER_",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 229,
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 226,
     "Activo": "Si"
   },
   {
-    "Modulo": "BH_BAHIA 17_DER",
-    "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 230,
+    "Modulo": "M_D28_IZQ_",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 227,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 17_LAT",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 231,
+    "Fase": "",
+    "Orden": 228,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "BH_BAHIA 17_IZQ",
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 229,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 18_DER",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 232,
+    "Fase": "",
+    "Orden": 230,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 18_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 233,
+    "Fase": "",
+    "Orden": 231,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 19_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 234,
+    "Fase": "",
+    "Orden": 232,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 19_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 235,
+    "Fase": "",
+    "Orden": 233,
     "Activo": "Si"
   },
   {
-    "Modulo": "BH_BAHIA 20 DER",
+    "Modulo": "BH_BAHIA 20 der",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 236,
+    "Fase": "",
+    "Orden": 234,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 20 IZQ",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 238,
+    "Fase": "",
+    "Orden": 235,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 21_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 239,
+    "Fase": "",
+    "Orden": 236,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 21_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 240,
+    "Fase": "",
+    "Orden": 237,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E1_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 241,
+    "Fase": "",
+    "Orden": 238,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E1_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 242,
+    "Fase": "",
+    "Orden": 239,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E2_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 243,
+    "Fase": "",
+    "Orden": 240,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E2_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 244,
+    "Fase": "",
+    "Orden": 241,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E3_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 245,
+    "Fase": "",
+    "Orden": 242,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E3_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 246,
+    "Fase": "",
+    "Orden": 243,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E4_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 247,
+    "Fase": "",
+    "Orden": 244,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E4_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 248,
+    "Fase": "",
+    "Orden": 245,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E5_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 249,
+    "Fase": "",
+    "Orden": 246,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E5_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 250,
+    "Fase": "",
+    "Orden": 247,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E6_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 251,
+    "Fase": "",
+    "Orden": 248,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E6_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 252,
+    "Fase": "",
+    "Orden": 249,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E7_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 253,
+    "Fase": "",
+    "Orden": 250,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E7_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 254,
+    "Fase": "",
+    "Orden": 251,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E8_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 255,
+    "Fase": "",
+    "Orden": 252,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E8_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 256,
+    "Fase": "",
+    "Orden": 253,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E9_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 257,
+    "Fase": "",
+    "Orden": 254,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E9_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 258,
+    "Fase": "",
+    "Orden": 255,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E10_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 259,
+    "Fase": "",
+    "Orden": 256,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E10_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 260,
+    "Fase": "",
+    "Orden": 257,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E11_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 261,
+    "Fase": "",
+    "Orden": 258,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E11_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 262,
+    "Fase": "",
+    "Orden": 259,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E12_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 263,
+    "Fase": "",
+    "Orden": 260,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E12_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 264,
+    "Fase": "",
+    "Orden": 261,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E13_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 265,
+    "Fase": "",
+    "Orden": 262,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E13_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 266,
+    "Fase": "",
+    "Orden": 263,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E14_IZQ_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 267,
+    "Fase": "",
+    "Orden": 264,
     "Activo": "Si"
   },
   {
     "Modulo": "M_E14_DER_",
     "Bodega": "Ret Pack",
-    "Fase": "A",
-    "Orden": 268,
+    "Fase": "",
+    "Orden": 265,
     "Activo": "Si"
   },
   {
     "Modulo": "LATERAL PET",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 269,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "E_F1_LAT",
-    "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 270,
+    "Fase": "",
+    "Orden": 266,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F1_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 271,
+    "Fase": "",
+    "Orden": 267,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F1_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 272,
+    "Fase": "",
+    "Orden": 268,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F2_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 273,
+    "Fase": "",
+    "Orden": 269,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F2_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 274,
+    "Fase": "",
+    "Orden": 270,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F3_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 275,
+    "Fase": "",
+    "Orden": 271,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F3_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 276,
+    "Fase": "",
+    "Orden": 272,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F4_DER",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 277,
+    "Fase": "",
+    "Orden": 273,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F4_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 279,
+    "Fase": "",
+    "Orden": 274,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F5_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 280,
+    "Fase": "",
+    "Orden": 275,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F5_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 281,
+    "Fase": "",
+    "Orden": 276,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F6_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 282,
+    "Fase": "",
+    "Orden": 277,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "E_F6_LAT",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 278,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F7_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 283,
+    "Fase": "",
+    "Orden": 279,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F8_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 284,
+    "Fase": "",
+    "Orden": 280,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F8_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 285,
+    "Fase": "",
+    "Orden": 281,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_F8_LAT",
+    "Modulo": "E_F8_LAT__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 286,
+    "Fase": "",
+    "Orden": 282,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_F9_LAT",
+    "Modulo": "E_F9_LAT__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 287,
+    "Fase": "",
+    "Orden": 283,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F9_DER",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 288,
+    "Fase": "",
+    "Orden": 284,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F9_IZQ",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 289,
+    "Fase": "",
+    "Orden": 285,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F10_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 290,
+    "Fase": "",
+    "Orden": 286,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F10_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 291,
+    "Fase": "",
+    "Orden": 287,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F11_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 292,
+    "Fase": "",
+    "Orden": 288,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F11_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 293,
+    "Fase": "",
+    "Orden": 289,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F12_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 294,
+    "Fase": "",
+    "Orden": 290,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F12_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 295,
+    "Fase": "",
+    "Orden": 291,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F13_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 296,
+    "Fase": "",
+    "Orden": 292,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F13_IZQ_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 297,
+    "Fase": "",
+    "Orden": 293,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F14_DER_",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 298,
+    "Fase": "",
+    "Orden": 294,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "E_F14_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 295,
     "Activo": "Si"
   },
   {
     "Modulo": "E_F15__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 299,
+    "Fase": "",
+    "Orden": 296,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CANNOPY",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 297,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F17__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 301,
+    "Fase": "",
+    "Orden": 298,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F18__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 302,
+    "Fase": "",
+    "Orden": 299,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_F18__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 300,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F19__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 303,
+    "Fase": "",
+    "Orden": 301,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F20__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 304,
+    "Fase": "",
+    "Orden": 302,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F21__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 305,
+    "Fase": "",
+    "Orden": 303,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F22__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 306,
+    "Fase": "",
+    "Orden": 304,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F23__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 307,
+    "Fase": "",
+    "Orden": 305,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F24__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 308,
+    "Fase": "",
+    "Orden": 306,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F25__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 309,
+    "Fase": "",
+    "Orden": 307,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F26__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 310,
+    "Fase": "",
+    "Orden": 308,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F27__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 311,
+    "Fase": "",
+    "Orden": 309,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F28__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 312,
+    "Fase": "",
+    "Orden": 310,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F29__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 313,
+    "Fase": "",
+    "Orden": 311,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F30__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 314,
+    "Fase": "",
+    "Orden": 312,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F30__LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 315,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_F31__LAT",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 316,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_F31__",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 317,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_F32__",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 318,
+    "Fase": "",
+    "Orden": 313,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F33__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 319,
+    "Fase": "",
+    "Orden": 314,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F34__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 320,
+    "Fase": "",
+    "Orden": 315,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F35__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 321,
+    "Fase": "",
+    "Orden": 316,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F36__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 322,
+    "Fase": "",
+    "Orden": 317,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F37__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 323,
+    "Fase": "",
+    "Orden": 318,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F38__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 324,
+    "Fase": "",
+    "Orden": 319,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F39__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 325,
+    "Fase": "",
+    "Orden": 320,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F40__",
     "Bodega": "One Way",
-    "Fase": "A",
-    "Orden": 326,
+    "Fase": "",
+    "Orden": 321,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F41__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 327,
+    "Fase": "",
+    "Orden": 322,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F42__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 328,
+    "Fase": "",
+    "Orden": 323,
     "Activo": "Si"
   },
   {
     "Modulo": "M_F43__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 329,
+    "Fase": "",
+    "Orden": 324,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_G1_ATRAS",
+    "Modulo": "M_G1_ATRAS ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 330,
+    "Fase": "",
+    "Orden": 325,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G1_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 331,
+    "Fase": "",
+    "Orden": 326,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G1_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 332,
+    "Fase": "",
+    "Orden": 327,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_G2_IZQ_",
+    "Modulo": "M_G2_IZQ_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 333,
+    "Fase": "",
+    "Orden": 328,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_G2_DER_",
+    "Modulo": "M_G2_DER_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 334,
+    "Fase": "",
+    "Orden": 329,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G3_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 335,
+    "Fase": "",
+    "Orden": 330,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G3_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 336,
+    "Fase": "",
+    "Orden": 331,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G4_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 337,
+    "Fase": "",
+    "Orden": 332,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G4_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 338,
+    "Fase": "",
+    "Orden": 333,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G5_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 339,
+    "Fase": "",
+    "Orden": 334,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_G5_DER_",
+    "Modulo": "M_G5_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 340,
+    "Fase": "",
+    "Orden": 335,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G6_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 341,
+    "Fase": "",
+    "Orden": 336,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G6_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 342,
+    "Fase": "",
+    "Orden": 337,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G7_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 343,
+    "Fase": "",
+    "Orden": 338,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G7_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 344,
+    "Fase": "",
+    "Orden": 339,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G8_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 345,
+    "Fase": "",
+    "Orden": 340,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_G8_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 341,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G8_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 346,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_G9_LAT",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 347,
+    "Fase": "",
+    "Orden": 342,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G9_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 348,
+    "Fase": "",
+    "Orden": 343,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G9_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 349,
+    "Fase": "",
+    "Orden": 344,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G10_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 350,
+    "Fase": "",
+    "Orden": 345,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G10_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 351,
+    "Fase": "",
+    "Orden": 346,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G11_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 352,
+    "Fase": "",
+    "Orden": 347,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G11_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 353,
+    "Fase": "",
+    "Orden": 348,
     "Activo": "Si"
   },
   {
     "Modulo": "M_G12",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 354,
+    "Fase": "",
+    "Orden": 349,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_G12",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 350,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H1_ATRAS_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 355,
+    "Fase": "",
+    "Orden": 351,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H1_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 356,
+    "Fase": "",
+    "Orden": 352,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H1_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 357,
+    "Fase": "",
+    "Orden": 353,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H2_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 358,
+    "Fase": "",
+    "Orden": 354,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H2_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 359,
+    "Fase": "",
+    "Orden": 355,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H3_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 360,
+    "Fase": "",
+    "Orden": 356,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H3_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 361,
+    "Fase": "",
+    "Orden": 357,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H4_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 362,
+    "Fase": "",
+    "Orden": 358,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H4_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 363,
+    "Fase": "",
+    "Orden": 359,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H5_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 364,
+    "Fase": "",
+    "Orden": 360,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H5_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 365,
+    "Fase": "",
+    "Orden": 361,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H6_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 366,
+    "Fase": "",
+    "Orden": 362,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H6_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 367,
+    "Fase": "",
+    "Orden": 363,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H7_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 368,
+    "Fase": "",
+    "Orden": 364,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_H7_DER_ATRAS",
+    "Modulo": "M_H7_ATRAS_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 369,
+    "Fase": "",
+    "Orden": 365,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H7_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 370,
+    "Fase": "",
+    "Orden": 366,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H8_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 371,
+    "Fase": "",
+    "Orden": 367,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H8_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 372,
+    "Fase": "",
+    "Orden": 368,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H9_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 373,
+    "Fase": "",
+    "Orden": 369,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H9_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 374,
+    "Fase": "",
+    "Orden": 370,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H10_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 375,
+    "Fase": "",
+    "Orden": 371,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_H10_IZQ_",
+    "Modulo": "M_H10_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 376,
+    "Fase": "",
+    "Orden": 372,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H11_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 377,
+    "Fase": "",
+    "Orden": 373,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H11_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 378,
+    "Fase": "",
+    "Orden": 374,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H12_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 379,
+    "Fase": "",
+    "Orden": 375,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H12_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 380,
+    "Fase": "",
+    "Orden": 376,
     "Activo": "Si"
   },
   {
     "Modulo": "M_H13_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 382,
+    "Fase": "",
+    "Orden": 377,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_H13_IZQ_",
+    "Modulo": "M_H13_ATRAS",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 383,
+    "Fase": "",
+    "Orden": 378,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I1_DER_",
+    "Modulo": "M_I1_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 384,
+    "Fase": "",
+    "Orden": 379,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I2_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 385,
+    "Fase": "",
+    "Orden": 380,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I2_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 386,
+    "Fase": "",
+    "Orden": 381,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I3_DER",
+    "Modulo": "M_I3_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 387,
+    "Fase": "",
+    "Orden": 382,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I3_IZQ",
+    "Modulo": "M_I3_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 388,
+    "Fase": "",
+    "Orden": 383,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "E_ENTRE TUNELES ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 384,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I4_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 389,
+    "Fase": "",
+    "Orden": 385,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I4_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 386,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I4_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
+    "Orden": 387,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I4_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 388,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I5",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 389,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I5",
+    "Bodega": "One Way",
+    "Fase": "",
     "Orden": 390,
     "Activo": "Si"
   },
   {
-    "Modulo": "E_ENTRE TUNELES",
+    "Modulo": "M_I5",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
     "Orden": 391,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I5_IZQ",
+    "Modulo": "M_I5",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
+    "Orden": 392,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I6_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 393,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I6_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 394,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I6_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
     "Orden": 395,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I6_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
     "Orden": 396,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I6_DER_",
+    "Modulo": "M_I7DER_",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
     "Orden": 397,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I7_DER",
+    "Modulo": "M_I7_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
     "Orden": 398,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I7_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
+    "Orden": 399,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I7_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
     "Orden": 400,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I7_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 401,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I7_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 402,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I8_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 401,
+    "Fase": "",
+    "Orden": 403,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I8_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 404,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_I8_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 405,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I8_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 402,
+    "Fase": "",
+    "Orden": 406,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I9_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 403,
+    "Fase": "",
+    "Orden": 407,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I9_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 404,
+    "Fase": "",
+    "Orden": 408,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I10_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 405,
+    "Fase": "",
+    "Orden": 409,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I10_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 406,
+    "Fase": "",
+    "Orden": 410,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I11_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 407,
+    "Fase": "",
+    "Orden": 411,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I11_IZQ",
+    "Modulo": "M_I11_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 408,
+    "Fase": "",
+    "Orden": 412,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I12_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 409,
+    "Fase": "",
+    "Orden": 413,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I12_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 410,
+    "Fase": "",
+    "Orden": 414,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I13_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 411,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_I13_LAT",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 412,
+    "Fase": "",
+    "Orden": 415,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I14_LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 413,
+    "Fase": "",
+    "Orden": 416,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I14_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 414,
+    "Fase": "",
+    "Orden": 417,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I14_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 415,
+    "Fase": "",
+    "Orden": 418,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I15_DER",
+    "Modulo": "M_I15_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 416,
+    "Fase": "",
+    "Orden": 419,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I15_IZQ",
+    "Modulo": "M_I15_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 417,
+    "Fase": "",
+    "Orden": 420,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I16_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 418,
+    "Fase": "",
+    "Orden": 421,
     "Activo": "Si"
   },
   {
     "Modulo": "M_I16_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 419,
+    "Fase": "",
+    "Orden": 422,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_I17_IZQ_",
+    "Modulo": "M_I17_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 420,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "E_J1_LAT",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 421,
+    "Fase": "",
+    "Orden": 423,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J1_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 422,
+    "Fase": "",
+    "Orden": 424,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J1_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 423,
+    "Fase": "",
+    "Orden": 425,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J2_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 424,
+    "Fase": "",
+    "Orden": 426,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J2_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 425,
+    "Fase": "",
+    "Orden": 427,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J3_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 426,
+    "Fase": "",
+    "Orden": 428,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J3_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 427,
+    "Fase": "",
+    "Orden": 429,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J4_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 428,
+    "Fase": "",
+    "Orden": 430,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J4_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 429,
+    "Fase": "",
+    "Orden": 431,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "E_J4_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 432,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J5_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 430,
+    "Fase": "",
+    "Orden": 433,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J5_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 431,
+    "Fase": "",
+    "Orden": 434,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J6_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 432,
+    "Fase": "",
+    "Orden": 435,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J6_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 433,
+    "Fase": "",
+    "Orden": 436,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J7_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 434,
+    "Fase": "",
+    "Orden": 437,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J7_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 435,
+    "Fase": "",
+    "Orden": 438,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J8_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 436,
+    "Fase": "",
+    "Orden": 439,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J8_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 437,
+    "Fase": "",
+    "Orden": 440,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J9_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 438,
+    "Fase": "",
+    "Orden": 441,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J9_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 439,
+    "Fase": "",
+    "Orden": 442,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "E_J9_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 443,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J10_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 440,
+    "Fase": "",
+    "Orden": 444,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "E_J10_DER",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 445,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J10_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 441,
+    "Fase": "",
+    "Orden": 446,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J11_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 442,
+    "Fase": "",
+    "Orden": 447,
     "Activo": "Si"
   },
   {
     "Modulo": "E_J11_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 443,
+    "Fase": "",
+    "Orden": 448,
     "Activo": "Si"
   },
   {
     "Modulo": "M_J12_LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 444,
+    "Fase": "",
+    "Orden": 449,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_J12_LAT",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 450,
     "Activo": "Si"
   },
   {
     "Modulo": "M_J12_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 445,
+    "Fase": "",
+    "Orden": 451,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_J12_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 452,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_J12_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 453,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_J12_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 454,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_J12_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 455,
     "Activo": "Si"
   },
   {
     "Modulo": "M_J13_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 447,
+    "Fase": "",
+    "Orden": 456,
     "Activo": "Si"
   },
   {
     "Modulo": "M_J13_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 448,
+    "Fase": "",
+    "Orden": 457,
     "Activo": "Si"
   },
   {
     "Modulo": "M_J14_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 449,
+    "Fase": "",
+    "Orden": 458,
     "Activo": "Si"
   },
   {
     "Modulo": "M_J14_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 450,
+    "Fase": "",
+    "Orden": 459,
     "Activo": "Si"
   },
   {
     "Modulo": "M_J15_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 451,
+    "Fase": "",
+    "Orden": 460,
     "Activo": "Si"
   },
   {
     "Modulo": "M_J15_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 452,
+    "Fase": "",
+    "Orden": 461,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_J15_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 462,
     "Activo": "Si"
   },
   {
     "Modulo": "M_KPASILLO__",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 453,
+    "Fase": "",
+    "Orden": 463,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K1__DER",
+    "Modulo": "M_KPASILLO__",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
+    "Orden": 464,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 465,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 466,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 467,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 468,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 469,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 470,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 471,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 472,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 473,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 474,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 475,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 476,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 477,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 478,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 479,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 480,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 481,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 482,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 483,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 484,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 485,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 486,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 487,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 488,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 489,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 490,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 491,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
     "Orden": 492,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K1__IZQ",
+    "Modulo": "M_KPASILLO__",
     "Bodega": "One Way",
-    "Fase": "B",
+    "Fase": "",
     "Orden": 493,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 494,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 495,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 496,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 497,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 498,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 499,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 500,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 501,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 502,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 503,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 504,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 505,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 506,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_KPASILLO__",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 507,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K1_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 508,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K1_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 509,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K2_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 494,
+    "Fase": "",
+    "Orden": 510,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K2_IZQ_",
+    "Modulo": "M_K2_IZQ_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 495,
+    "Fase": "",
+    "Orden": 511,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K3_DER_",
+    "Modulo": "M_K3_DER_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 496,
+    "Fase": "",
+    "Orden": 512,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K3_IZQ_",
+    "Modulo": "M_K3_IZQ_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 497,
+    "Fase": "",
+    "Orden": 513,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K4_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 498,
+    "Fase": "",
+    "Orden": 514,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K4_IZQ",
+    "Modulo": "M_K4_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 499,
+    "Fase": "",
+    "Orden": 515,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K5_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 500,
+    "Fase": "",
+    "Orden": 516,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K5_IZQ_",
+    "Modulo": "M_K5_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 501,
+    "Fase": "",
+    "Orden": 517,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K6_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 502,
+    "Fase": "",
+    "Orden": 518,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K6_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 503,
+    "Fase": "",
+    "Orden": 519,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K7_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 504,
+    "Fase": "",
+    "Orden": 520,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K7_DER",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 521,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K7_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 505,
+    "Fase": "",
+    "Orden": 522,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K8_DER",
+    "Modulo": "M_K8_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 506,
+    "Fase": "",
+    "Orden": 523,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K8_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 507,
+    "Fase": "",
+    "Orden": 524,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K8_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 525,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K9_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 508,
+    "Fase": "",
+    "Orden": 526,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K9_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 509,
+    "Fase": "",
+    "Orden": 527,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K9_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 528,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K10_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 510,
+    "Fase": "",
+    "Orden": 529,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K10_IZQ_",
+    "Modulo": "M_K10_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 511,
+    "Fase": "",
+    "Orden": 530,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K10_DER",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 531,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K10_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 532,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K11_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 512,
+    "Fase": "",
+    "Orden": 533,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K11_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 513,
+    "Fase": "",
+    "Orden": 534,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K12_DER_",
+    "Modulo": "M_K12_DER_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 514,
+    "Fase": "",
+    "Orden": 535,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K12_IZQ_",
+    "Modulo": "M_K12_IZQ_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 515,
+    "Fase": "",
+    "Orden": 536,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K13_DER_",
+    "Modulo": "M_K13_DER_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 516,
+    "Fase": "",
+    "Orden": 537,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K13_IZQ_",
+    "Modulo": "M_K13_DER_ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 517,
+    "Fase": "",
+    "Orden": 538,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K13_DER_ ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 539,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K13_IZQ_ ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 540,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_K13_IZQ_ ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 541,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K14_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 518,
+    "Fase": "",
+    "Orden": 542,
     "Activo": "Si"
   },
   {
     "Modulo": "M_K14_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 519,
+    "Fase": "",
+    "Orden": 543,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_K15_",
+    "Modulo": "M_K15",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 520,
+    "Fase": "",
+    "Orden": 544,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L_PASILLO-1",
+    "Modulo": "M_K15",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 521,
+    "Fase": "",
+    "Orden": 545,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L_PASILLO-2",
+    "Modulo": "M_K15",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 523,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_L_PASILLO-3",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 524,
+    "Fase": "",
+    "Orden": 546,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L1_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 525,
+    "Fase": "",
+    "Orden": 547,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L1_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 526,
+    "Fase": "",
+    "Orden": 548,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L2_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 528,
+    "Fase": "",
+    "Orden": 549,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L2_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 529,
+    "Fase": "",
+    "Orden": 550,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L3_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 530,
+    "Fase": "",
+    "Orden": 551,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L3_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 531,
+    "Fase": "",
+    "Orden": 552,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L4_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 532,
+    "Fase": "",
+    "Orden": 553,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L4_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 533,
+    "Fase": "",
+    "Orden": 554,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L5_IZQ",
+    "Modulo": "M_L5_IZQ ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 534,
+    "Fase": "",
+    "Orden": 555,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L5_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 535,
+    "Fase": "",
+    "Orden": 556,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L6_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 536,
+    "Fase": "",
+    "Orden": 557,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L6_DER_",
+    "Modulo": "M_L6_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 537,
+    "Fase": "",
+    "Orden": 558,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L7_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 538,
+    "Fase": "",
+    "Orden": 559,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L7_DER_",
+    "Modulo": "M_L7_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 539,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_L8_DER_",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 540,
+    "Fase": "",
+    "Orden": 560,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L8_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 541,
+    "Fase": "",
+    "Orden": 561,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_L8_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 562,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L9_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 542,
+    "Fase": "",
+    "Orden": 563,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L9_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 543,
+    "Fase": "",
+    "Orden": 564,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L10_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 544,
+    "Fase": "",
+    "Orden": 565,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_L10_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 566,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L10_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 545,
+    "Fase": "",
+    "Orden": 567,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L11_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 546,
+    "Fase": "",
+    "Orden": 568,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L11_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 547,
+    "Fase": "",
+    "Orden": 569,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L12_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 548,
+    "Fase": "",
+    "Orden": 570,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L12_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 550,
+    "Fase": "",
+    "Orden": 571,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L13_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 551,
+    "Fase": "",
+    "Orden": 572,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L13_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 552,
+    "Fase": "",
+    "Orden": 573,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_L13_DER",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 574,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_L13_DER",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 575,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L14_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 553,
+    "Fase": "",
+    "Orden": 576,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L14_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 554,
+    "Fase": "",
+    "Orden": 577,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L15",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 555,
+    "Fase": "",
+    "Orden": 578,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 27- DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 556,
+    "Fase": "",
+    "Orden": 579,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 27- IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 557,
+    "Fase": "",
+    "Orden": 580,
     "Activo": "Si"
   },
   {
-    "Modulo": "BH_BAHIA 28_DER_",
+    "Modulo": "BH_BAHIA 28- DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 558,
+    "Fase": "",
+    "Orden": 581,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 28_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 559,
+    "Fase": "",
+    "Orden": 582,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 29_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 560,
+    "Fase": "",
+    "Orden": 583,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 29_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 561,
+    "Fase": "",
+    "Orden": 584,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 30_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 562,
+    "Fase": "",
+    "Orden": 585,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 30_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 563,
+    "Fase": "",
+    "Orden": 586,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 31_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 564,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "BH_BAHIA 31_IZQ",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 565,
+    "Fase": "",
+    "Orden": 587,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 32_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 566,
+    "Fase": "",
+    "Orden": 588,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 32_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 567,
+    "Fase": "",
+    "Orden": 589,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 33_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 568,
+    "Fase": "",
+    "Orden": 590,
     "Activo": "Si"
   },
   {
     "Modulo": "BH_BAHIA 33_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 569,
+    "Fase": "",
+    "Orden": 591,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L16",
+    "Modulo": "PASILLO_L3_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 570,
+    "Fase": "",
+    "Orden": 592,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "PASILLO_L3_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 593,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "PASILLO_L2_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 594,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "PASILLO_L2_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 595,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_L16_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 596,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L17_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 571,
+    "Fase": "",
+    "Orden": 597,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L18_IZQ_",
+    "Modulo": "M_L17_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 572,
+    "Fase": "",
+    "Orden": 598,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_L18_IZQ",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 599,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L18_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 573,
+    "Fase": "",
+    "Orden": 600,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L19_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 574,
+    "Fase": "",
+    "Orden": 601,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L19_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 575,
+    "Fase": "",
+    "Orden": 602,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L20_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 576,
+    "Fase": "",
+    "Orden": 603,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L20_DER",
+    "Modulo": "M_L20_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 577,
+    "Fase": "",
+    "Orden": 604,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L21_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 578,
+    "Fase": "",
+    "Orden": 605,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_L21_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 606,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L21_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 579,
+    "Fase": "",
+    "Orden": 607,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L22_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 580,
+    "Fase": "",
+    "Orden": 608,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_L22 DER",
+    "Modulo": "M_L22_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 581,
+    "Fase": "",
+    "Orden": 609,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L23_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 582,
+    "Fase": "",
+    "Orden": 610,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L23_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 583,
+    "Fase": "",
+    "Orden": 611,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L24_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 584,
+    "Fase": "",
+    "Orden": 612,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L24_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 585,
+    "Fase": "",
+    "Orden": 613,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L25_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 586,
+    "Fase": "",
+    "Orden": 614,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L25_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 587,
+    "Fase": "",
+    "Orden": 615,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L26_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 588,
+    "Fase": "",
+    "Orden": 616,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_L26_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 617,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L26_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 589,
+    "Fase": "",
+    "Orden": 618,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L27_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 590,
+    "Fase": "",
+    "Orden": 619,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L27_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 591,
+    "Fase": "",
+    "Orden": 620,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L28_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 592,
+    "Fase": "",
+    "Orden": 621,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L28_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 593,
+    "Fase": "",
+    "Orden": 622,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L29 IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 594,
+    "Fase": "",
+    "Orden": 623,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L29 DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 595,
+    "Fase": "",
+    "Orden": 624,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L30_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 596,
+    "Fase": "",
+    "Orden": 625,
     "Activo": "Si"
   },
   {
     "Modulo": "M_L30_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 597,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "M_O1_LAT",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 598,
+    "Fase": "",
+    "Orden": 626,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O1",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 600,
+    "Fase": "",
+    "Orden": 627,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O1",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 628,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O1",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 629,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O2",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 601,
+    "Fase": "",
+    "Orden": 630,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O3",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 602,
+    "Fase": "",
+    "Orden": 631,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O4",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 603,
+    "Fase": "",
+    "Orden": 632,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O5",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 605,
+    "Fase": "",
+    "Orden": 633,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O6",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 606,
+    "Fase": "",
+    "Orden": 634,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O7",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 607,
+    "Fase": "",
+    "Orden": 635,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O8",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 608,
+    "Fase": "",
+    "Orden": 636,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O8",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 637,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O9_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 609,
+    "Fase": "",
+    "Orden": 638,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O9_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 639,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O10",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 614,
+    "Fase": "",
+    "Orden": 640,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O10 LAT",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 641,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O11",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 619,
+    "Fase": "",
+    "Orden": 642,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O11",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 643,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O12",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 621,
+    "Fase": "",
+    "Orden": 644,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O12",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 645,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O12",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 646,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O12",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 647,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O13",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 622,
+    "Fase": "",
+    "Orden": 648,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O14",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 623,
+    "Fase": "",
+    "Orden": 649,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_O14_LAT",
+    "Modulo": "M_O14",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 624,
+    "Fase": "",
+    "Orden": 650,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O15",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 625,
+    "Fase": "",
+    "Orden": 651,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O16",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 626,
+    "Fase": "",
+    "Orden": 652,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 653,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 654,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 655,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 656,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 657,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 658,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 659,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 660,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 661,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 662,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 663,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 664,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 665,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 666,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 667,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 668,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O16",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 669,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O17",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 627,
+    "Fase": "",
+    "Orden": 670,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O18",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 628,
+    "Fase": "",
+    "Orden": 671,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O19",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 629,
+    "Fase": "",
+    "Orden": 672,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O19",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 673,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O20",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 630,
+    "Fase": "",
+    "Orden": 674,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O21",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 631,
+    "Fase": "",
+    "Orden": 675,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O21",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 676,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O21",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 677,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O22",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 632,
+    "Fase": "",
+    "Orden": 678,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O22",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 679,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O23",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 633,
+    "Fase": "",
+    "Orden": 680,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_O23",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 681,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O24",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 634,
+    "Fase": "",
+    "Orden": 682,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O25",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 635,
+    "Fase": "",
+    "Orden": 683,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O26",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 636,
+    "Fase": "",
+    "Orden": 684,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_O27",
+    "Modulo": "M_O27 ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 637,
+    "Fase": "",
+    "Orden": 685,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O28 _",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 638,
+    "Fase": "",
+    "Orden": 686,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O29_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 639,
+    "Fase": "",
+    "Orden": 687,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O30_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 640,
+    "Fase": "",
+    "Orden": 688,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O31_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 641,
+    "Fase": "",
+    "Orden": 689,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O32_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 642,
+    "Fase": "",
+    "Orden": 690,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "E_O32_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 691,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O33_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 643,
+    "Fase": "",
+    "Orden": 692,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O34_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 644,
+    "Fase": "",
+    "Orden": 693,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O35_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 645,
+    "Fase": "",
+    "Orden": 694,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O36_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 646,
+    "Fase": "",
+    "Orden": 695,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O37_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 647,
+    "Fase": "",
+    "Orden": 696,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O38_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 648,
+    "Fase": "",
+    "Orden": 697,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O39_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 649,
+    "Fase": "",
+    "Orden": 698,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O40_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 650,
+    "Fase": "",
+    "Orden": 699,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O41_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 651,
+    "Fase": "",
+    "Orden": 700,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O42_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 652,
+    "Fase": "",
+    "Orden": 701,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O43_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 653,
+    "Fase": "",
+    "Orden": 702,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O44_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 654,
+    "Fase": "",
+    "Orden": 703,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O45_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 655,
+    "Fase": "",
+    "Orden": 704,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O46_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 656,
+    "Fase": "",
+    "Orden": 705,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O47_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 657,
+    "Fase": "",
+    "Orden": 706,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O48_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 658,
+    "Fase": "",
+    "Orden": 707,
     "Activo": "Si"
   },
   {
     "Modulo": "E_O49_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 659,
+    "Fase": "",
+    "Orden": 708,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O50_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 660,
+    "Fase": "",
+    "Orden": 709,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O51_DER",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 661,
+    "Fase": "",
+    "Orden": 710,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O51_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 662,
+    "Fase": "",
+    "Orden": 711,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_O52_DER",
+    "Modulo": "M_O52_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 663,
+    "Fase": "",
+    "Orden": 712,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O52_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 664,
+    "Fase": "",
+    "Orden": 713,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O53_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 665,
+    "Fase": "",
+    "Orden": 714,
     "Activo": "Si"
   },
   {
     "Modulo": "M_O53_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 666,
+    "Fase": "",
+    "Orden": 715,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N1_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 667,
+    "Fase": "",
+    "Orden": 716,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N1_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 668,
+    "Fase": "",
+    "Orden": 717,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N2_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 669,
+    "Fase": "",
+    "Orden": 718,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N2_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 670,
+    "Fase": "",
+    "Orden": 719,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N3_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 671,
+    "Fase": "",
+    "Orden": 720,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N3_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 672,
+    "Fase": "",
+    "Orden": 721,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N4_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 673,
+    "Fase": "",
+    "Orden": 722,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N4_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 674,
+    "Fase": "",
+    "Orden": 723,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N5_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 675,
+    "Fase": "",
+    "Orden": 724,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N5_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 676,
+    "Fase": "",
+    "Orden": 725,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N6_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 677,
+    "Fase": "",
+    "Orden": 726,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N6_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 678,
+    "Fase": "",
+    "Orden": 727,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N7_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 679,
+    "Fase": "",
+    "Orden": 728,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N7_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 681,
+    "Fase": "",
+    "Orden": 729,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N8_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 682,
+    "Fase": "",
+    "Orden": 730,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N8_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 683,
+    "Fase": "",
+    "Orden": 731,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N9_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 684,
+    "Fase": "",
+    "Orden": 732,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_N9_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 733,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N9_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 685,
+    "Fase": "",
+    "Orden": 734,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N10_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 687,
+    "Fase": "",
+    "Orden": 735,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N10_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 688,
+    "Fase": "",
+    "Orden": 736,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_N10_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 737,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N11_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 689,
+    "Fase": "",
+    "Orden": 738,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N11_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 690,
+    "Fase": "",
+    "Orden": 739,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N12_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 692,
+    "Fase": "",
+    "Orden": 740,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N12_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 693,
+    "Fase": "",
+    "Orden": 741,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N13_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 694,
+    "Fase": "",
+    "Orden": 742,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N13_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 695,
+    "Fase": "",
+    "Orden": 743,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N14_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 697,
+    "Fase": "",
+    "Orden": 744,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N14_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 698,
+    "Fase": "",
+    "Orden": 745,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N15_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 699,
+    "Fase": "",
+    "Orden": 746,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N15_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 700,
+    "Fase": "",
+    "Orden": 747,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N16_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 701,
+    "Fase": "",
+    "Orden": 748,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N16_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 702,
+    "Fase": "",
+    "Orden": 749,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N17_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 703,
+    "Fase": "",
+    "Orden": 750,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N17_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 704,
+    "Fase": "",
+    "Orden": 751,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N18_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 705,
+    "Fase": "",
+    "Orden": 752,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_N18_DER_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 753,
     "Activo": "Si"
   },
   {
     "Modulo": "M_N18_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 706,
+    "Fase": "",
+    "Orden": 754,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_N20_",
+    "Modulo": "M_N19_LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 708,
+    "Fase": "",
+    "Orden": 755,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_M1_LAT_",
+    "Modulo": "M_N20_LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 711,
+    "Fase": "",
+    "Orden": 756,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M1_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 712,
+    "Fase": "",
+    "Orden": 757,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M1_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 713,
+    "Fase": "",
+    "Orden": 758,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M2_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 714,
+    "Fase": "",
+    "Orden": 759,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M2_LAT_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 715,
+    "Fase": "",
+    "Orden": 760,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M3_LAT_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 716,
+    "Fase": "",
+    "Orden": 761,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M3_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 717,
+    "Fase": "",
+    "Orden": 762,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M4_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 718,
+    "Fase": "",
+    "Orden": 763,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M4_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 719,
+    "Fase": "",
+    "Orden": 764,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M5_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 720,
+    "Fase": "",
+    "Orden": 765,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_M5_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 766,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M5_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 721,
+    "Fase": "",
+    "Orden": 767,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_M6_DER",
+    "Modulo": "M_M6_IZQ",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 722,
+    "Fase": "",
+    "Orden": 768,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M6 LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 723,
+    "Fase": "",
+    "Orden": 769,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M7_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 724,
+    "Fase": "",
+    "Orden": 770,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_M7_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 771,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M7_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 725,
+    "Fase": "",
+    "Orden": 772,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M8_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 726,
+    "Fase": "",
+    "Orden": 773,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_M8_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 774,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M9_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 727,
+    "Fase": "",
+    "Orden": 775,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_M9_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 776,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_M9_IZQ_",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 777,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M9_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 728,
+    "Fase": "",
+    "Orden": 778,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M10_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 729,
+    "Fase": "",
+    "Orden": 779,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M10_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 730,
+    "Fase": "",
+    "Orden": 780,
     "Activo": "Si"
   },
   {
-    "Modulo": "M_M11_IZQ_",
+    "Modulo": "M_M11_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 731,
+    "Fase": "",
+    "Orden": 781,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "M_M11 LAT",
+    "Bodega": "One Way",
+    "Fase": "",
+    "Orden": 782,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M12_LAT_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 732,
+    "Fase": "",
+    "Orden": 783,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M12_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 735,
+    "Fase": "",
+    "Orden": 784,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M13_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 736,
+    "Fase": "",
+    "Orden": 785,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M13_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 738,
+    "Fase": "",
+    "Orden": 786,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M14_IZQ_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 739,
+    "Fase": "",
+    "Orden": 787,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M14_DER_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 740,
+    "Fase": "",
+    "Orden": 788,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M15_",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 741,
+    "Fase": "",
+    "Orden": 789,
     "Activo": "Si"
   },
   {
     "Modulo": "M_M15_LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 742,
+    "Fase": "",
+    "Orden": 790,
     "Activo": "Si"
   },
   {
-    "Modulo": "CPB1",
+    "Modulo": "M_M15_LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 744,
+    "Fase": "",
+    "Orden": 791,
     "Activo": "Si"
   },
   {
-    "Modulo": "CPB2",
+    "Modulo": "M_M15_LAT",
     "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 745,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB3",
-    "Bodega": "One Way",
-    "Fase": "B",
-    "Orden": 746,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB4",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 747,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB5",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 748,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB6",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 749,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB7",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 750,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB8",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 751,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB9",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 752,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB10",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 753,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB11",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 754,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB12",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 755,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB13",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 756,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB14",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 757,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB15",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 758,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB16",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 759,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB17",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 760,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB18",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 761,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB19",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 762,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB20",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 763,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB21",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 764,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB22",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 765,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB23",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 766,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB24",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 767,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB25",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 768,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB26",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 769,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB27",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 770,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB28",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 771,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB29",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 772,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB30",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 773,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB31",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 774,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "CPB32",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 775,
+    "Fase": "",
+    "Orden": 792,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC1",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 776,
+    "Fase": "",
+    "Orden": 793,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPC1",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 794,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPC1",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 795,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC2",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 777,
+    "Fase": "",
+    "Orden": 796,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC3",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 778,
+    "Fase": "",
+    "Orden": 797,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC4",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 779,
+    "Fase": "",
+    "Orden": 798,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC5",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 780,
+    "Fase": "",
+    "Orden": 799,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC6",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 781,
+    "Fase": "",
+    "Orden": 800,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC7",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 782,
+    "Fase": "",
+    "Orden": 801,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC8",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 783,
+    "Fase": "",
+    "Orden": 802,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC9",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 784,
+    "Fase": "",
+    "Orden": 803,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC10",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 785,
+    "Fase": "",
+    "Orden": 804,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC11",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 786,
+    "Fase": "",
+    "Orden": 805,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC12",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 787,
+    "Fase": "",
+    "Orden": 806,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC13",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 788,
+    "Fase": "",
+    "Orden": 807,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC14",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 789,
+    "Fase": "",
+    "Orden": 808,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC15",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 790,
+    "Fase": "",
+    "Orden": 809,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC16",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 791,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "PCPC01",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 792,
+    "Fase": "",
+    "Orden": 810,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC17",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 793,
+    "Fase": "",
+    "Orden": 811,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC18",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 794,
+    "Fase": "",
+    "Orden": 812,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC19",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 795,
+    "Fase": "",
+    "Orden": 813,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC20",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 796,
+    "Fase": "",
+    "Orden": 814,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC21",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 797,
+    "Fase": "",
+    "Orden": 815,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC22",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 798,
+    "Fase": "",
+    "Orden": 816,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC23",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 799,
+    "Fase": "",
+    "Orden": 817,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC24",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 801,
+    "Fase": "",
+    "Orden": 818,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC25",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 803,
+    "Fase": "",
+    "Orden": 819,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC26",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 804,
+    "Fase": "",
+    "Orden": 820,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC27",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 805,
+    "Fase": "",
+    "Orden": 821,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC28",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 806,
+    "Fase": "",
+    "Orden": 822,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC29",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 807,
+    "Fase": "",
+    "Orden": 823,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC30",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 808,
+    "Fase": "",
+    "Orden": 824,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC31",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 809,
+    "Fase": "",
+    "Orden": 825,
     "Activo": "Si"
   },
   {
     "Modulo": "CPC32",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 810,
+    "Fase": "",
+    "Orden": 826,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD1",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 811,
+    "Fase": "",
+    "Orden": 827,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPD1",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 828,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD2",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 812,
+    "Fase": "",
+    "Orden": 829,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD3",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 813,
+    "Fase": "",
+    "Orden": 830,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD4",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 814,
+    "Fase": "",
+    "Orden": 831,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD5",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 815,
+    "Fase": "",
+    "Orden": 832,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD6",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 816,
+    "Fase": "",
+    "Orden": 833,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD7",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 817,
+    "Fase": "",
+    "Orden": 834,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD8",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 818,
+    "Fase": "",
+    "Orden": 835,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD9",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 819,
+    "Fase": "",
+    "Orden": 836,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD10",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 820,
+    "Fase": "",
+    "Orden": 837,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD11",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 821,
+    "Fase": "",
+    "Orden": 838,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD12",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 822,
+    "Fase": "",
+    "Orden": 839,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD13",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 823,
+    "Fase": "",
+    "Orden": 840,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD14",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 824,
+    "Fase": "",
+    "Orden": 841,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD15",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 825,
+    "Fase": "",
+    "Orden": 842,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD16",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 826,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "PCPD01",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 827,
+    "Fase": "",
+    "Orden": 843,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD17",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 828,
+    "Fase": "",
+    "Orden": 844,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD18",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 829,
+    "Fase": "",
+    "Orden": 845,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD19",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 830,
+    "Fase": "",
+    "Orden": 846,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD20",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 831,
+    "Fase": "",
+    "Orden": 847,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD21",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 832,
+    "Fase": "",
+    "Orden": 848,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPD21",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 849,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD22",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 833,
+    "Fase": "",
+    "Orden": 850,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD23",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 834,
+    "Fase": "",
+    "Orden": 851,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD24",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 835,
+    "Fase": "",
+    "Orden": 852,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD25",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 836,
+    "Fase": "",
+    "Orden": 853,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD26",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 837,
+    "Fase": "",
+    "Orden": 854,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD27",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 838,
+    "Fase": "",
+    "Orden": 855,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD28",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 839,
+    "Fase": "",
+    "Orden": 856,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD29",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 840,
+    "Fase": "",
+    "Orden": 857,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD30",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 841,
+    "Fase": "",
+    "Orden": 858,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD31",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 842,
+    "Fase": "",
+    "Orden": 859,
     "Activo": "Si"
   },
   {
     "Modulo": "CPD32",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 843,
+    "Fase": "",
+    "Orden": 860,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPD32",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 861,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE1",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 844,
+    "Fase": "",
+    "Orden": 862,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE2",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 845,
+    "Fase": "",
+    "Orden": 863,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE3",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 846,
+    "Fase": "",
+    "Orden": 864,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPE3",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 865,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE4",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 847,
+    "Fase": "",
+    "Orden": 866,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE5",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 848,
+    "Fase": "",
+    "Orden": 867,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE6",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 849,
+    "Fase": "",
+    "Orden": 868,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE7",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 850,
+    "Fase": "",
+    "Orden": 869,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE8",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 851,
+    "Fase": "",
+    "Orden": 870,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE9",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 852,
+    "Fase": "",
+    "Orden": 871,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE10",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 853,
+    "Fase": "",
+    "Orden": 872,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE11",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 854,
+    "Fase": "",
+    "Orden": 873,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE12",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 855,
+    "Fase": "",
+    "Orden": 874,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE13",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 857,
+    "Fase": "",
+    "Orden": 875,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE14",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 858,
+    "Fase": "",
+    "Orden": 876,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE15",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 860,
+    "Fase": "",
+    "Orden": 877,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE16",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 861,
-    "Activo": "Si"
-  },
-  {
-    "Modulo": "PCPE",
-    "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 863,
+    "Fase": "",
+    "Orden": 878,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE17",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 865,
+    "Fase": "",
+    "Orden": 879,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE18",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 866,
+    "Fase": "",
+    "Orden": 880,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE19",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 867,
+    "Fase": "",
+    "Orden": 881,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE20",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 869,
+    "Fase": "",
+    "Orden": 882,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE21",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 870,
+    "Fase": "",
+    "Orden": 883,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE22",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 871,
+    "Fase": "",
+    "Orden": 884,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE23",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 872,
+    "Fase": "",
+    "Orden": 885,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE24",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 873,
+    "Fase": "",
+    "Orden": 886,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE25",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 874,
+    "Fase": "",
+    "Orden": 887,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE26",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 875,
+    "Fase": "",
+    "Orden": 888,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE27",
     "Bodega": "Carpas",
-    "Fase": "B",
-    "Orden": 876,
+    "Fase": "",
+    "Orden": 889,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPE27",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 890,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE28",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 879,
+    "Fase": "",
+    "Orden": 891,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE29",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 881,
+    "Fase": "",
+    "Orden": 892,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE30",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 882,
+    "Fase": "",
+    "Orden": 893,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE31",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 883,
+    "Fase": "",
+    "Orden": 894,
     "Activo": "Si"
   },
   {
     "Modulo": "CPE32",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 884,
+    "Fase": "",
+    "Orden": 895,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPE32",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 896,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPE32",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 897,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF1",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 886,
+    "Fase": "",
+    "Orden": 898,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF2",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 887,
+    "Fase": "",
+    "Orden": 899,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF3",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 888,
+    "Fase": "",
+    "Orden": 900,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF4",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 889,
+    "Fase": "",
+    "Orden": 901,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF5",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 890,
+    "Fase": "",
+    "Orden": 902,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF6",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 892,
+    "Fase": "",
+    "Orden": 903,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF7",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 893,
+    "Fase": "",
+    "Orden": 904,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF8",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 894,
+    "Fase": "",
+    "Orden": 905,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF9",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 895,
+    "Fase": "",
+    "Orden": 906,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF10",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 896,
+    "Fase": "",
+    "Orden": 907,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF11",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 897,
+    "Fase": "",
+    "Orden": 908,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF12",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 898,
+    "Fase": "",
+    "Orden": 909,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF13",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 899,
+    "Fase": "",
+    "Orden": 910,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF14",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 900,
+    "Fase": "",
+    "Orden": 911,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF15",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 901,
+    "Fase": "",
+    "Orden": 912,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF16",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 902,
+    "Fase": "",
+    "Orden": 913,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "PASILLO CPF",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 914,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF17",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 903,
+    "Fase": "",
+    "Orden": 915,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF18",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 904,
+    "Fase": "",
+    "Orden": 916,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF19",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 905,
+    "Fase": "",
+    "Orden": 917,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF20",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 906,
+    "Fase": "",
+    "Orden": 918,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPF21",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 919,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF22",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 907,
+    "Fase": "",
+    "Orden": 920,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF23",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 908,
+    "Fase": "",
+    "Orden": 921,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPF24",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 922,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF25",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 911,
+    "Fase": "",
+    "Orden": 923,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF26",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 912,
+    "Fase": "",
+    "Orden": 924,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF27",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 913,
+    "Fase": "",
+    "Orden": 925,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF28",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 914,
+    "Fase": "",
+    "Orden": 926,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF29",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 915,
+    "Fase": "",
+    "Orden": 927,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPF29",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 928,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF30",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 916,
+    "Fase": "",
+    "Orden": 929,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF31",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 917,
+    "Fase": "",
+    "Orden": 930,
     "Activo": "Si"
   },
   {
     "Modulo": "CPF32",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 918,
+    "Fase": "",
+    "Orden": 931,
     "Activo": "Si"
   },
   {
-    "Modulo": "CPG",
+    "Modulo": "CPG1",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 919,
+    "Fase": "",
+    "Orden": 932,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG2",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 933,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG3",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 934,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG4",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 935,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG5",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 936,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG6",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 937,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG7",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 938,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG8",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 939,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG9",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 940,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG10",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 941,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG11",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 942,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG12",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 943,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG13",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 944,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG14",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 945,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG15",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 946,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG15",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 947,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG15",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 948,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG16",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 949,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG24",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 950,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG25",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 951,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG26",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 952,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG27",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 953,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "CPG28",
+    "Bodega": "Carpas",
+    "Fase": "",
+    "Orden": 954,
     "Activo": "Si"
   },
   {
     "Modulo": "CPG29",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 922,
+    "Fase": "",
+    "Orden": 955,
     "Activo": "Si"
   },
   {
     "Modulo": "CPG30",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 923,
+    "Fase": "",
+    "Orden": 956,
     "Activo": "Si"
   },
   {
     "Modulo": "CPG31",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 924,
+    "Fase": "",
+    "Orden": 957,
     "Activo": "Si"
   },
   {
     "Modulo": "CPG32",
     "Bodega": "Carpas",
-    "Fase": "C",
-    "Orden": 925,
+    "Fase": "",
+    "Orden": 958,
     "Activo": "Si"
   },
   {
     "Modulo": "J_JAULA 1",
-    "Bodega": "Carpas",
-    "Fase": "A",
-    "Orden": 926,
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 959,
     "Activo": "Si"
   },
   {
     "Modulo": "J_REP__L2",
-    "Bodega": "Carpas",
-    "Fase": "A",
-    "Orden": 927,
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 960,
     "Activo": "Si"
   },
   {
     "Modulo": "J_JAULA 2",
-    "Bodega": "Carpas",
-    "Fase": "A",
-    "Orden": 928,
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 961,
     "Activo": "Si"
   },
   {
     "Modulo": "J_JAULA 3",
-    "Bodega": "Carpas",
-    "Fase": "A",
-    "Orden": 929,
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 962,
     "Activo": "Si"
   },
   {
     "Modulo": "J_JAULA 4",
-    "Bodega": "Carpas",
-    "Fase": "A",
-    "Orden": 930,
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 963,
     "Activo": "Si"
   },
   {
     "Modulo": "J_JAULA 5",
-    "Bodega": "Carpas",
-    "Fase": "A",
-    "Orden": 931,
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 964,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "J_DENTRO LINEA 5",
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 965,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "J_DENTRO LINEA 5",
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 966,
     "Activo": "Si"
   },
   {
     "Modulo": "J_JAULA 8",
-    "Bodega": "Carpas",
-    "Fase": "A",
-    "Orden": 932,
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 967,
     "Activo": "Si"
   },
   {
     "Modulo": "J_JAULA 9",
-    "Bodega": "Carpas",
-    "Fase": "A",
-    "Orden": 933,
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 968,
+    "Activo": "Si"
+  },
+  {
+    "Modulo": "J_DENTRO LINEA 9",
+    "Bodega": "Ret Pack",
+    "Fase": "",
+    "Orden": 969,
     "Activo": "Si"
   }
 ];
-

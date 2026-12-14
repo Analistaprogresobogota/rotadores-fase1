@@ -41,15 +41,27 @@ export function ActualizarConteosExcel() {
       const filasExcel = await leerExcelConteos(archivo);
       const [modulos, conteosActuales] = await Promise.all([obtenerModulos(), obtenerConteos()]);
 
-      const ordenPorModulo = new Map();
-      modulos.forEach((m) => {
-        if (!ordenPorModulo.has(m.Modulo)) ordenPorModulo.set(m.Modulo, m.Orden);
-      });
+      // Un nombre puede repetirse en varias posiciones (ej. M_KPASILLO__): la
+      // 1a fila del Excel con ese nombre va a la 1a posicion, la 2a a la 2a...
+      // Si el Excel trae mas filas que posiciones, las sobrantes quedan en la
+      // ultima (como producto adicional).
+      const ordenesPorModulo = new Map();
+      [...modulos]
+        .sort((a, b) => Number(a.Orden) - Number(b.Orden))
+        .forEach((m) => {
+          const k = m.Modulo.trim();
+          if (!ordenesPorModulo.has(k)) ordenesPorModulo.set(k, []);
+          ordenesPorModulo.get(k).push(m.Orden);
+        });
+      const usados = new Map();
 
       const porModulo = new Map();
       const sinCoincidencia = [];
       filasExcel.forEach((f) => {
-        const orden = ordenPorModulo.get(f.Modulo);
+        const lista = ordenesPorModulo.get(f.Modulo.trim());
+        const n = usados.get(f.Modulo.trim()) || 0;
+        usados.set(f.Modulo.trim(), n + 1);
+        const orden = lista ? lista[Math.min(n, lista.length - 1)] : undefined;
         if (orden === undefined) {
           sinCoincidencia.push(f.Modulo);
           return;
@@ -62,24 +74,35 @@ export function ActualizarConteosExcel() {
       let creados = 0;
       let borrados = 0;
 
-      for (const [orden, filasDelModulo] of porModulo) {
+      for (const [orden, filasLeidas] of porModulo) {
+        // Una fila con solo el modulo (sin producto, estatus ni observacion)
+        // significa "posicion vacia": se borra lo que habia y no se crea
+        // nada, para que quede pendiente (no "revisada").
+        const filasDelModulo = filasLeidas.filter((f) => f.Codigo || f.Estatus || f.Observaciones);
         const existentes = conteosActuales.filter((c) => c.Orden === orden);
-        const existentesPorCodigo = new Map(existentes.map((c) => [c.Codigo, c]));
-        const codigosEnExcel = new Set(filasDelModulo.map((f) => f.Codigo));
+        // Cada registro guardado se reusa una sola vez, por codigo (una
+        // posicion puede tener el mismo codigo dos veces); lo que sobra se borra.
+        const disponibles = new Map();
+        for (const c of existentes) {
+          if (!disponibles.has(c.Codigo)) disponibles.set(c.Codigo, []);
+          disponibles.get(c.Codigo).push(c);
+        }
+        const asignados = filasDelModulo.map((f) => disponibles.get(f.Codigo)?.shift() || null);
+        const usados = new Set(asignados.filter(Boolean).map((c) => c.id));
 
         // Borra lo que ya no viene en el Excel para esta posicion.
         for (const c of existentes) {
-          if (!codigosEnExcel.has(c.Codigo)) {
+          if (!usados.has(c.id)) {
             await eliminarConteo(c.id);
             borrados += 1;
           }
         }
 
         // Actualiza o crea cada fila del Excel para esta posicion.
-        for (const f of filasDelModulo) {
-          const existente = existentesPorCodigo.get(f.Codigo);
+        for (const [i, f] of filasDelModulo.entries()) {
+          const existente = asignados[i];
           const datos = {
-            Modulo: f.Modulo,
+            Modulo: modulos.find((m) => m.Orden === orden)?.Modulo ?? f.Modulo,
             Orden: orden,
             Codigo: f.Codigo,
             Estibas: f.Estibas,

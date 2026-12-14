@@ -14,8 +14,40 @@ let conteos = guardado?.conteos || [...CONTEOS_ACTUALES_DEMO];
 let historial = guardado?.historial || [];
 let rotadores = guardado?.rotadores || [...ROTADORES_DEMO_INICIALES];
 let bloqueos = [];
+// Version de la semilla: 2 = agrega los productos adicionales de las
+// posiciones mixtas (ids seed-mix-*). Un navegador que ya tenia datos
+// guardados los recibe UNA sola vez, sin tocar lo que ya se capturo ahi. Una
+// posicion puede tener el mismo codigo dos veces (fechas distintas), asi que
+// se completa hasta la cantidad de la semilla, sin pasarse.
+// 3 = lista de posiciones nueva (Excel de la planta 2026-12-09: una posicion
+// por fila, 969). El "Orden" de antes ya no significa la misma posicion, asi
+// que los conteos guardados se reemplazan por los del Excel nuevo (el
+// historial se conserva).
+const VERSION_SEMILLA = 3;
+let semilla = guardado?.semilla || 1;
+if (guardado && semilla < 3) {
+  conteos = [...CONTEOS_ACTUALES_DEMO];
+  semilla = VERSION_SEMILLA;
+  guardarLocal(CLAVE, { conteos, historial, rotadores, semilla });
+}
+if (guardado && semilla < 2) {
+  const clave = (c) => `${c.Orden}|${c.Codigo}`;
+  const hay = new Map();
+  conteos.forEach((c) => hay.set(clave(c), (hay.get(clave(c)) || 0) + 1));
+  const debe = new Map();
+  CONTEOS_ACTUALES_DEMO.forEach((c) => debe.set(clave(c), (debe.get(clave(c)) || 0) + 1));
+  const ids = new Set(conteos.map((c) => c.id));
+  const nuevos = CONTEOS_ACTUALES_DEMO.filter((c) => {
+    if (!c.id.startsWith('seed-mix-') || ids.has(c.id) || (hay.get(clave(c)) || 0) >= debe.get(clave(c))) return false;
+    hay.set(clave(c), (hay.get(clave(c)) || 0) + 1);
+    return true;
+  });
+  conteos = [...conteos, ...nuevos];
+  semilla = VERSION_SEMILLA;
+  guardarLocal(CLAVE, { conteos, historial, rotadores, semilla });
+}
 function persistir() {
-  guardarLocal(CLAVE, { conteos, historial, rotadores });
+  guardarLocal(CLAVE, { conteos, historial, rotadores, semilla: VERSION_SEMILLA });
 }
 
 // Skus y Modulos van embebidos como modulos JS (ver skusDemo.js/modulosDemo.js),

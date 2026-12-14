@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from 'react';
 import { esRevisadaHoy, estadosActualesDe, bloqueoDe } from '../../logica/posiciones';
+import { bodegaYFase } from '../../utilidades/modulos';
 import { calcularResultadoMacro } from '../../logica/macro';
 import { formatoFechaLegible } from '../../utilidades/fechas';
 import { SectionTitle } from '../comunes/SectionTitle';
@@ -22,6 +23,8 @@ export function BuscadorPosiciones({
   usuarioActual,
   onConfirmar,
   onEditar,
+  onAñadirModulo,
+  onEliminarRegistro,
   onTerminarTurno,
   confirmando,
 }) {
@@ -29,6 +32,46 @@ export function BuscadorPosiciones({
   const [filtro, setFiltro] = useState('Todas');
   const [mostrarSugerencias, setMostrarSugerencias] = useState(false);
   const [expandida, setExpandida] = useState(null);
+  // "Añadir módulo": debajo de que posicion se esta agregando y con que nombre
+  const [añadiendo, setAñadiendo] = useState(null);
+  const [nombreNuevo, setNombreNuevo] = useState('');
+  const [trabajando, setTrabajando] = useState(false);
+
+  // Nombres para la lista desplegable: cada nombre una vez, en el orden del Excel
+  const nombresModulos = useMemo(() => {
+    const vistos = new Set();
+    return [...modulos]
+      .sort((a, b) => Number(a.Orden) - Number(b.Orden))
+      .map((m) => m.Modulo.trim())
+      .filter((n) => (vistos.has(n) ? false : vistos.add(n)));
+  }, [modulos]);
+
+  function abrirAñadir(m) {
+    setAñadiendo(m.Orden);
+    setNombreNuevo(m.Modulo.trim());
+  }
+
+  async function confirmarAñadir(m) {
+    if (!nombreNuevo) return;
+    setTrabajando(true);
+    try {
+      await onAñadirModulo(m, nombreNuevo);
+      setAñadiendo(null);
+    } finally {
+      setTrabajando(false);
+    }
+  }
+
+  async function confirmarEliminar(registro) {
+    const que = registro.Codigo ? `${registro.Modulo?.trim() || ''} con el producto ${registro.Codigo}` : registro.Modulo?.trim() || 'este registro';
+    if (!window.confirm(`¿Eliminar ${que}? Se borra de la tabla de conteos y deja de salir en el Excel.`)) return;
+    setTrabajando(true);
+    try {
+      await onEliminarRegistro(registro);
+    } finally {
+      setTrabajando(false);
+    }
+  }
 
   const conEstado = useMemo(
     () => modulos.map((m) => ({ ...m, revisada: esRevisadaHoy(m.Orden, conteos, turno) })),
@@ -48,9 +91,11 @@ export function BuscadorPosiciones({
     return (
       m.Modulo.toLowerCase().includes(q) ||
       m.Bodega.toLowerCase().includes(q) ||
-      m.Fase.toLowerCase().includes(q)
+      (m.Fase || '').toLowerCase().includes(q)
     );
   };
+
+  const hayFase = modulos.some((m) => m.Fase);
 
   const sugerencias = texto.trim() ? conEstado.filter(coincide).slice(0, 8) : [];
 
@@ -145,7 +190,7 @@ export function BuscadorPosiciones({
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => abrirDesdeSugerencia(m)}
                   >
-                    {m.Modulo} <span className="texto-sub">— {m.Bodega} · Fase {m.Fase}</span>
+                    {m.Modulo} <span className="texto-sub">— {bodegaYFase(m)}</span>
                     {m.revisada && <span style={{ color: 'var(--ok)', marginLeft: 6 }}>✓ revisada</span>}
                   </button>
                 ))}
@@ -174,7 +219,7 @@ export function BuscadorPosiciones({
                   <tr>
                     <th>Módulo</th>
                     <th>Bodega</th>
-                    <th>Fase</th>
+                    {hayFase && <th>Fase</th>}
                     <th>Estado</th>
                   </tr>
                 </thead>
@@ -187,9 +232,11 @@ export function BuscadorPosiciones({
                     return (
                       <Fragment key={m.Orden}>
                         <tr style={{ cursor: 'pointer' }} onClick={() => alternarExpandida(m.Orden)}>
-                          <td>{m.Modulo}</td>
+                          <td>
+                            {m.Modulo}
+                          </td>
                           <td className="texto-sub">{m.Bodega}</td>
-                          <td className="texto-sub">{m.Fase}</td>
+                          {hayFase && <td className="texto-sub">{m.Fase}</td>}
                           <td style={{ color: m.revisada ? 'var(--ok)' : 'var(--sub)', fontWeight: 600 }}>
                             {m.revisada ? 'Revisada' : 'Pendiente'}
                             {existentes.length > 1 ? ' · mixto' : ''}
@@ -202,7 +249,7 @@ export function BuscadorPosiciones({
                         </tr>
                         {abierta && (
                           <tr>
-                            <td colSpan={4} style={{ background: 'var(--panel2)', padding: 12 }}>
+                            <td colSpan={hayFase ? 4 : 3} style={{ background: 'var(--panel2)', padding: 12 }}>
                               <div style={{ display: 'grid', gap: 8 }}>
                                 {existentes.length === 0 ? (
                                   <div className="texto-sub" style={{ fontSize: 12 }}>
@@ -212,11 +259,39 @@ export function BuscadorPosiciones({
                                   existentes.map((actual) => {
                                     const sku = skus.find((s) => s.Codigo === actual.Codigo);
                                     return (
-                                      <div key={actual.id} className="texto-sub" style={{ fontSize: 12 }}>
-                                        {actual.Codigo} — {sku?.Descripcion || 'producto no está en el maestro'} ·
-                                        Estibas {actual.Estibas} · Cajas {actual.Cajas} · Unid. {actual.Unidades} ·
-                                        Vence {formatoFechaLegible(actual.FechaVencimiento)}
-                                        {actual.Estatus ? ` · ${actual.Estatus}` : ''}
+                                      <div
+                                        key={actual.id}
+                                        className="texto-sub"
+                                        style={{ fontSize: 12, display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}
+                                      >
+                                        <span>
+                                          {existentes.length > 1 || (actual.Modulo && actual.Modulo.trim() !== m.Modulo.trim())
+                                            ? `${(actual.Modulo || m.Modulo).trim()} · `
+                                            : ''}
+                                          {actual.Codigo ? (
+                                            <>
+                                              {actual.Codigo} — {sku?.Descripcion || 'producto no está en el maestro'} ·
+                                              Estibas {actual.Estibas} · Cajas {actual.Cajas} · Unid. {actual.Unidades} ·
+                                              Vence {formatoFechaLegible(actual.FechaVencimiento)}
+                                            </>
+                                          ) : (
+                                            'sin producto'
+                                          )}
+                                          {actual.Estatus ? ` · ${actual.Estatus}` : ''}
+                                        </span>
+                                        {onEliminarRegistro && !bloqueadaPorOtro && (
+                                          <button
+                                            className="boton-secundario"
+                                            style={{ color: 'var(--warn)', padding: '4px 10px', fontSize: 12 }}
+                                            disabled={trabajando}
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              confirmarEliminar(actual);
+                                            }}
+                                          >
+                                            Eliminar
+                                          </button>
+                                        )}
                                       </div>
                                     );
                                   })
@@ -247,6 +322,51 @@ export function BuscadorPosiciones({
                                       }}
                                     >
                                       Editar
+                                    </button>
+                                    {onAñadirModulo && (
+                                      <button
+                                        className="boton-secundario"
+                                        disabled={trabajando}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          abrirAñadir(m);
+                                        }}
+                                      >
+                                        + Añadir módulo
+                                      </button>
+                                    )}
+                                  </div>
+                                )}
+                                {añadiendo === m.Orden && (
+                                  <div
+                                    style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    <span className="texto-sub" style={{ fontSize: 12 }}>
+                                      Nuevo módulo debajo de este:
+                                    </span>
+                                    <select
+                                      className="campo-input"
+                                      style={{ maxWidth: 260 }}
+                                      value={nombreNuevo}
+                                      onChange={(e) => setNombreNuevo(e.target.value)}
+                                    >
+                                      {nombresModulos.map((n) => (
+                                        <option key={n} value={n}>
+                                          {n}
+                                        </option>
+                                      ))}
+                                    </select>
+                                    <button
+                                      className="boton boton-primario"
+                                      style={{ padding: '8px 14px' }}
+                                      disabled={trabajando || !nombreNuevo}
+                                      onClick={() => confirmarAñadir(m)}
+                                    >
+                                      Añadir
+                                    </button>
+                                    <button className="boton-secundario" onClick={() => setAñadiendo(null)}>
+                                      Cancelar
                                     </button>
                                   </div>
                                 )}

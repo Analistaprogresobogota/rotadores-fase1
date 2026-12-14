@@ -3,6 +3,7 @@ import { useDatos } from '../../hooks/useDatos';
 import { calcularIndicadores, calcularResultadoMacro } from '../../logica/macro';
 import { formatoFechaLegible } from '../../utilidades/fechas';
 import { descargarExcel } from '../../utilidades/exportarExcel';
+import { BotonExcelPlanta } from '../comunes/BotonExcelPlanta';
 import { SectionTitle } from '../comunes/SectionTitle';
 import { Cargando } from '../comunes/Cargando';
 import { ErrorAviso } from '../comunes/ErrorAviso';
@@ -19,7 +20,7 @@ import { HistorialTablero } from '../comunes/HistorialTablero';
 // cualquier rol. No existe ningun boton para borrar/vaciar Historial — el
 // log queda append-only siempre, sin excepciones.
 export function VistaAdmin({ seccion = 'tablero' }) {
-  const { cargando, error, obtenerSkus, obtenerConteos, obtenerHistorial } = useDatos();
+  const { cargando, error, obtenerSkus, obtenerConteos, obtenerHistorial, obtenerModulos } = useDatos();
   const [skus, setSkus] = useState([]);
   const [conteos, setConteos] = useState([]);
   const [historial, setHistorial] = useState([]);
@@ -97,6 +98,7 @@ export function VistaAdmin({ seccion = 'tablero' }) {
           <ErrorAviso mensaje={error} />
           {cargando && conteos.length === 0 && <Cargando texto="Cargando conteos…" />}
           {botonDescargar('conteos', filasConteosParaExcel())}
+          <BotonExcelPlanta conteos={conteos} obtenerModulos={obtenerModulos} />
           <TablaCruda filas={conteos} skus={skus} columnasCompletas={false} />
         </div>
       )}

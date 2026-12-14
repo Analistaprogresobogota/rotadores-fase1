@@ -3,6 +3,7 @@ import { useDatos } from '../../hooks/useDatos';
 import { calcularIndicadores } from '../../logica/macro';
 import { formatoFechaLegible } from '../../utilidades/fechas';
 import { descargarExcel } from '../../utilidades/exportarExcel';
+import { BotonExcelPlanta } from '../comunes/BotonExcelPlanta';
 import { SectionTitle } from '../comunes/SectionTitle';
 import { Cargando } from '../comunes/Cargando';
 import { ErrorAviso } from '../comunes/ErrorAviso';
@@ -14,7 +15,7 @@ import { ConteosRealizados } from '../comunes/ConteosRealizados';
 // la macro (eso lo ve Supervisor/Admin) — a proposito, para que este rol
 // solo sirva para consultar/exportar el estado actual.
 export function VistaProgramador({ seccion = 'conteos' }) {
-  const { cargando, error, obtenerSkus, obtenerConteos } = useDatos();
+  const { cargando, error, obtenerSkus, obtenerConteos, obtenerModulos } = useDatos();
   const [skus, setSkus] = useState([]);
   const [conteos, setConteos] = useState([]);
 
@@ -58,6 +59,7 @@ export function VistaProgramador({ seccion = 'conteos' }) {
       <button className="boton-secundario boton-descarga" onClick={() => descargarExcel('conteos', filasParaExcel())}>
         ⬇ Descargar conteos en Excel
       </button>
+      <BotonExcelPlanta conteos={conteos} obtenerModulos={obtenerModulos} />
       <TablaCruda filas={conteos} skus={skus} columnasCompletas={false} />
     </div>
   );

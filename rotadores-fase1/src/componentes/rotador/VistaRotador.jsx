@@ -14,9 +14,11 @@ import { BuscadorPosiciones } from './BuscadorPosiciones';
 import { FormularioConteo } from './FormularioConteo';
 import { ResumenCalculoEnVivo } from './ResumenCalculoEnVivo';
 import { ResumenTurno } from './ResumenTurno';
+import { bodegaYFase } from '../../utilidades/modulos';
 
 const LINEA_VACIA = {
   id: null,
+  Modulo: '',
   Codigo: '',
   Estibas: '',
   Cajas: '0',
@@ -130,6 +132,7 @@ export function VistaRotador({ seccion = 'buscar' }) {
       existentes.length > 0
         ? existentes.map((c) => ({
             id: c.id,
+            Modulo: c.Modulo || '',
             Codigo: c.Codigo,
             Estibas: String(c.Estibas ?? ''),
             Cajas: String(c.Cajas ?? '0'),
@@ -149,6 +152,36 @@ export function VistaRotador({ seccion = 'buscar' }) {
       { Orden: modulo.Orden, Usuario: usuario, Turno: turno, CreadoEn: new Date().toISOString() },
     ]);
     bloquearPosicion(modulo.Orden, usuario, turno);
+  }
+
+  // "Añadir módulo": se guarda en la tabla de conteos como un registro mas
+  // de esa posicion (igual que un producto de un modulo mixto), con el nombre
+  // elegido y sin producto. En el Excel sale como una fila mas, debajo.
+  // Sin FechaToma para no marcar la posicion como revisada.
+  function registroVacio(posicion, nombre) {
+    return {
+      Modulo: nombre, Orden: posicion.Orden, Codigo: '', Estibas: 0, Cajas: 0, Unidades: 0,
+      FechaVencimiento: '', Estatus: '', Observaciones: '', Bloquear: 'No',
+      Usuario: usuario, Rol: rol, Turno: '', FechaToma: '', Sede: CONFIG.sede,
+    };
+  }
+
+  async function añadirModulo(posicion, nombre) {
+    const exacto = modulos.find((m) => m.Modulo.trim() === nombre.trim())?.Modulo || nombre;
+    const nuevos = [];
+    // Si la posicion estaba vacia, primero se guarda su propia fila para que
+    // no desaparezca del Excel al quedar con un registro.
+    if (estadosActualesDe(posicion.Orden, conteos).length === 0) {
+      nuevos.push(await guardarConteo(registroVacio(posicion, posicion.Modulo)));
+    }
+    nuevos.push(await guardarConteo(registroVacio(posicion, exacto)));
+    setConteos((lista) => [...lista, ...nuevos]);
+  }
+
+  // "Eliminar": borra ese registro de la tabla de conteos
+  async function eliminarRegistro(registro) {
+    await eliminarConteo(registro.id);
+    setConteos((lista) => lista.filter((c) => c.id !== registro.id));
   }
 
   function cancelarEdicion() {
@@ -191,7 +224,7 @@ export function VistaRotador({ seccion = 'buscar' }) {
     try {
       for (const actual of existentes) {
         const datos = {
-          Modulo: modulo.Modulo,
+          Modulo: actual.Modulo || modulo.Modulo,
           Orden: modulo.Orden,
           Codigo: actual.Codigo,
           Estibas: actual.Estibas,
@@ -219,7 +252,8 @@ export function VistaRotador({ seccion = 'buscar' }) {
   const puedeGuardar =
     Boolean(posicionEditando) &&
     lineas.length > 0 &&
-    lineas.every((l) => skus.some((s) => s.Codigo === l.Codigo) && l.FechaVencimiento) &&
+    // Una fila sin producto (modulo añadido vacio) tambien se puede guardar
+    lineas.every((l) => (!l.Codigo && !l.FechaVencimiento) || (skus.some((s) => s.Codigo === l.Codigo) && l.FechaVencimiento)) &&
     !guardando;
 
   async function guardarEdicion() {
@@ -241,7 +275,7 @@ export function VistaRotador({ seccion = 'buscar' }) {
 
       for (const l of lineas) {
         const datos = {
-          Modulo: posicionEditando.Modulo,
+          Modulo: l.Modulo || posicionEditando.Modulo,
           Orden: posicionEditando.Orden,
           Codigo: l.Codigo,
           Estibas: Number(l.Estibas) || 0,
@@ -279,7 +313,7 @@ export function VistaRotador({ seccion = 'buscar' }) {
         <div className="campo">
           <label className="campo-label">Ubicación</label>
           <div className="campo-input" style={{ display: 'flex', alignItems: 'center' }}>
-            {posicionEditando.Modulo} — {posicionEditando.Bodega} · Fase {posicionEditando.Fase}
+            {posicionEditando.Modulo} — {bodegaYFase(posicionEditando)}
           </div>
         </div>
 
@@ -288,6 +322,7 @@ export function VistaRotador({ seccion = 'buscar' }) {
             {lineas.length > 1 && (
               <div className="texto-sub" style={{ fontSize: 12, fontWeight: 700 }}>
                 PRODUCTO {indice + 1}
+                {linea.Modulo && linea.Modulo.trim() !== posicionEditando.Modulo.trim() ? ` · ${linea.Modulo.trim()}` : ''}
               </div>
             )}
             <FormularioConteo
@@ -329,6 +364,8 @@ export function VistaRotador({ seccion = 'buscar' }) {
         usuarioActual={usuario}
         onConfirmar={confirmarPosicion}
         onEditar={editarPosicion}
+        onAñadirModulo={añadirModulo}
+        onEliminarRegistro={eliminarRegistro}
         onTerminarTurno={() => setTurnoTerminado(true)}
         confirmando={guardando}
       />
